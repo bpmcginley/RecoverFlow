@@ -284,6 +284,8 @@ SRC_INVOICE = ("Stripe: Invoice object, API reference", "https://docs.stripe.com
 SRC_TESTING = ("Stripe: Testing", "https://docs.stripe.com/testing", " &mdash; where every test card number here comes from.")
 SRC_CARDUPDATE = ("Stripe: Card payments overview", "https://docs.stripe.com/payments/cards/overview",
                   " &mdash; covers automatic card updates and network participation.")
+SRC_VAU = ("Visa: Visa Account Updater (VAU)", "https://developer.visa.com/capabilities/vau",
+           " &mdash; Visa's own description of its updater service, and who it exchanges card details between.")
 SRC_EXCESSIVE = ("Stripe Support: Payment blocked due to excessive retries",
                  "https://support.stripe.com/questions/payment-blocked-due-to-excessive-retries",
                  " &mdash; the source for the 15 in 30 calendar days figure, for what Stripe does after the 15th attempt, and for the blocked outcome fields.")
@@ -920,6 +922,9 @@ ARTICLES.append(dict(
     <p>When a customer's card is replaced, the networks can push the new details to merchants who have the old card on file. Stripe participates in this on your behalf and updates the saved payment method without you doing anything.</p>
     <p>Coverage in the United States is wide, spanning American Express, Visa, Mastercard and Discover. Internationally it varies by country. The binding constraint everywhere is the issuer: automatic card updates require card issuers to participate with the network and provide the information.</p>
     <p>This is genuinely valuable and it is free, which makes it one of the better arguments for keeping cards on file in Stripe rather than anywhere else.</p>"""),
+        ("account-updater", "Is this the same as a card account updater?", """
+    <p>It is the same idea under a different name. Account updater is the card industry's term for a service that passes replacement card details to businesses holding the old ones. Visa runs one called Visa Account Updater, and describes it as a way for issuers, acquirers and qualified merchants to exchange updated account information for recurring payments and stored credentials.</p>
+    <p>Stripe's card documentation calls its feature automatic card updates. It says Stripe works with the card networks, but it does not name the network services involved. So if you are looking for a card account updater setting in Stripe, automatic card updates is the feature you want, and there is nothing to switch on.</p>"""),
         ("gap", "Why you still get expired card declines", """
     <p>If this worked every time, <code>expired_card</code> would not appear in anyone's dashboard. It appears in everyone's.</p>
     <p>Three reasons. The issuer may not participate. The update may not arrive before your renewal does. And the customer may have been reissued a card by a bank that treats the replacement as a new account rather than an update.</p>
@@ -942,6 +947,8 @@ ARTICLES.append(dict(
     faqs=[
         ("Does Stripe automatically update expired cards?",
          "Often, yes. Stripe works with the card networks to automatically attempt to update saved card details when a customer receives a new card. It requires no configuration. It is not guaranteed, because the issuing bank has to participate with the network and provide the information."),
+        ("Does Stripe have a card account updater?",
+         "Yes, under the name automatic card updates. Stripe works with the card networks to attempt to update saved card details when a customer receives a new card, and it needs no configuration. Account updater is the wider industry term: Visa's own service is called Visa Account Updater."),
         ("Which card networks support automatic updates in Stripe?",
          "In the United States, support is wide across American Express, Visa, Mastercard and Discover. International support varies by country. In all cases the individual issuer must participate."),
         ("Can I tell which of my customers' cards will update automatically?",
@@ -951,7 +958,7 @@ ARTICLES.append(dict(
         ("Does automatic card updating cost extra?",
          "Stripe's documentation does not list a cost for it. It works as part of keeping cards on file, with no separate setup step."),
     ],
-    sources=[SRC_CARDUPDATE, SRC_EMAILS, SRC_CODES],
+    sources=[SRC_CARDUPDATE, SRC_VAU, SRC_EMAILS, SRC_CODES],
     related=[
         ("Why retrying an expired card rarely works", "/blog/expired-card-stripe-retries/", "The other half of the expired card problem."),
         ("Stripe's dunning emails: what you control", "/blog/stripe-dunning-emails-what-you-control/", "Including the free card expiry notice."),
