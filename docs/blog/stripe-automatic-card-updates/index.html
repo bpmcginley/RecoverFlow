@@ -193,6 +193,14 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     },
     {
       "@type": "Question",
+      "name": "Does Stripe have a card account updater?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, under the name automatic card updates. Stripe works with the card networks to attempt to update saved card details when a customer receives a new card, and it needs no configuration. Account updater is the wider industry term: Visa's own service is called Visa Account Updater."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Which card networks support automatic updates in Stripe?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -260,6 +268,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
       <p>On this page</p>
       <ol>
         <li><a href="#what">What it does</a></li>
+        <li><a href="#account-updater">Is this the same as a card account updater?</a></li>
         <li><a href="#gap">Why you still get expired card declines</a></li>
         <li><a href="#webhooks">Knowing when it happens</a></li>
         <li><a href="#what-you-can-do">What to do about the part it does not cover</a></li>
@@ -272,6 +281,11 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     <p>When a customer's card is replaced, the networks can push the new details to merchants who have the old card on file. Stripe participates in this on your behalf and updates the saved payment method without you doing anything.</p>
     <p>Coverage in the United States is wide, spanning American Express, Visa, Mastercard and Discover. Internationally it varies by country. The binding constraint everywhere is the issuer: automatic card updates require card issuers to participate with the network and provide the information.</p>
     <p>This is genuinely valuable and it is free, which makes it one of the better arguments for keeping cards on file in Stripe rather than anywhere else.</p>
+
+    <h2 id="account-updater">Is this the same as a card account updater?</h2>
+
+    <p>It is the same idea under a different name. Account updater is the card industry's term for a service that passes replacement card details to businesses holding the old ones. Visa runs one called Visa Account Updater, and describes it as a way for issuers, acquirers and qualified merchants to exchange updated account information for recurring payments and stored credentials.</p>
+    <p>Stripe's card documentation calls its feature automatic card updates. It says Stripe works with the card networks, but it does not name the network services involved. So if you are looking for a card account updater setting in Stripe, automatic card updates is the feature you want, and there is nothing to switch on.</p>
 
     <h2 id="gap">Why you still get expired card declines</h2>
 
@@ -300,6 +314,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     <h2 id="faq">Questions people actually ask</h2>
 <div class="faq">
   <details><summary>Does Stripe automatically update expired cards?</summary><p>Often, yes. Stripe works with the card networks to automatically attempt to update saved card details when a customer receives a new card. It requires no configuration. It is not guaranteed, because the issuing bank has to participate with the network and provide the information.</p></details>
+  <details><summary>Does Stripe have a card account updater?</summary><p>Yes, under the name automatic card updates. Stripe works with the card networks to attempt to update saved card details when a customer receives a new card, and it needs no configuration. Account updater is the wider industry term: Visa's own service is called Visa Account Updater.</p></details>
   <details><summary>Which card networks support automatic updates in Stripe?</summary><p>In the United States, support is wide across American Express, Visa, Mastercard and Discover. International support varies by country. In all cases the individual issuer must participate.</p></details>
   <details><summary>Can I tell which of my customers' cards will update automatically?</summary><p>No. Stripe states that it is not possible to identify cards that support automatic updates. You find out when it happens, or when it does not and you get a decline.</p></details>
   <details><summary>How do I know when Stripe updates a card?</summary><p>Listen for payment_method.automatically_updated, which fires on network-driven updates. payment_method.updated covers changes you made through the API. Both include the new expiration date and last four digits.</p></details>
@@ -311,6 +326,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   <p style="margin-top:0;color:var(--text-dim);font-size:.93rem;">Checked against primary sources on 4 August 2026. If Stripe changes something and this page has not caught up, tell us and it gets fixed.</p>
   <ul>
       <li><a href="https://docs.stripe.com/payments/cards/overview" rel="nofollow noopener" target="_blank">Stripe: Card payments overview</a> &mdash; covers automatic card updates and network participation.</li>
+      <li><a href="https://developer.visa.com/capabilities/vau" rel="nofollow noopener" target="_blank">Visa: Visa Account Updater (VAU)</a> &mdash; Visa's own description of its updater service, and who it exchanges card details between.</li>
       <li><a href="https://docs.stripe.com/billing/revenue-recovery/customer-emails" rel="nofollow noopener" target="_blank">Stripe: Customer emails</a></li>
       <li><a href="https://docs.stripe.com/declines/codes" rel="nofollow noopener" target="_blank">Stripe: Decline codes reference</a></li>
   </ul>
